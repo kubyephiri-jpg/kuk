@@ -28,6 +28,16 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    chunkSizeWarningLimit: 1200,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          firebase: ["firebase/app", "firebase/auth", "firebase/firestore", "firebase/storage"],
+          maplibre: ["maplibre-gl"],
+          vendor: ["react", "react-dom", "framer-motion", "recharts"],
+        },
+      },
+    },
   },
   server: {
     port,
